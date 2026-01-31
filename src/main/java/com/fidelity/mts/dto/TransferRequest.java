@@ -1,0 +1,54 @@
+package com.fidelity.mts.dto;
+
+import java.math.BigDecimal;
+
+//import jakarta.validation.constraints.DecimalMin;
+//import jakarta.validation.constraints.NotNull;
+
+public class TransferRequest {
+
+//    @NotNull
+    private Long fromAccountId;
+
+//    @NotNull
+    private Long toAccountId;
+
+//    @NotNull
+//    @DecimalMin("0.01")
+    private BigDecimal amount;
+
+//    @NotNull
+    private String idempotencyKey;
+
+    public Long getFromAccountId() {
+        return fromAccountId;
+    }
+
+    public void setFromAccountId(Long fromAccountId) {
+        this.fromAccountId = fromAccountId;
+    }
+
+    public Long getToAccountId() {
+        return toAccountId;
+    }
+
+    public void setToAccountId(Long toAccountId) {
+        this.toAccountId = toAccountId;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public void setIdempotencyKey(String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
+    }
+}
