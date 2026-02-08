@@ -1,16 +1,45 @@
 package com.fidelity.mts.entity;
 
-import java.math.BigDecimal;
-
-import com.fidelity.mts.exceptions.InsufficientBalanceException;
 import com.fidelity.mts.enums.AccountStatus;
+import com.fidelity.mts.exceptions.InsufficientBalanceException;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "ACCOUNTS")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@EntityListeners(AuditingEntityListener.class)
 public class Account {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "holder_name", nullable = false)
     private String holderName;
+
+    @Column(nullable = false)
     private BigDecimal balance;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private AccountStatus status;
+
+    @Version
+    private Integer version;
+
+    @LastModifiedDate
+    @Column(name = "last_updated")
+    private LocalDateTime lastUpdated;
 
     public boolean isActive() {
         return status == AccountStatus.ACTIVE;
@@ -25,37 +54,5 @@ public class Account {
 
     public void credit(BigDecimal amount) {
         balance = balance.add(amount);
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getHolderName() {
-        return holderName;
-    }
-
-    public void setHolderName(String holderName) {
-        this.holderName = holderName;
-    }
-
-    public BigDecimal getBalance() {
-        return balance;
-    }
-
-    public void setBalance(BigDecimal balance) {
-        this.balance = balance;
-    }
-
-    public AccountStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(AccountStatus status) {
-        this.status = status;
     }
 }

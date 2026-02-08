@@ -1,0 +1,2 @@
+INSERT INTO ACCOUNTS (holder_name, balance, status, version) VALUES ('John Doe', 1000.00, 'ACTIVE', 0);
+INSERT INTO ACCOUNTS (holder_name, balance, status, version) VALUES ('Jane Smith', 500.00, 'ACTIVE', 0);
